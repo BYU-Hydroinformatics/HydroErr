@@ -38,7 +38,7 @@ packaging==25.0
     # via
     #   sphinx
     #   sphinx-automodapi
-pygments==2.19.2
+pygments==2.20.0
     # via
     #   accessible-pygments
     #   furo
