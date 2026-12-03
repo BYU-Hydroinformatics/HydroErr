@@ -1,6 +1,6 @@
 [project]
 name = "HydroErr"
-version = "2.0.0"
+version = "2.1.0"
 description = "Goodness of fit metrics for use in comparison studies, specifically for use in the field of hydrology"
 readme = "README.md"
 authors = [
@@ -18,14 +18,14 @@ keywords = [
   "observed"
 ]
 classifiers = [
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Scientific/Engineering :: Hydrology"
 ]
-requires-python = ">=3.10,<=3.15"
+requires-python = ">=3.11,<3.16"
 dependencies = [
     "numpy~=2.0",
     "scipy~=1.0",
@@ -57,7 +57,7 @@ module-name = "HydroErr"
 
 [tool.ruff]
 line-length = 100
-target-version = "py310" # Set this to the lowest supported version
+target-version = "py311" # Set this to the lowest supported version
 output-format = "concise"
 
 [tool.ruff.lint]
