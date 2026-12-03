@@ -6815,6 +6815,7 @@ function_list = [
 
 
 # Assign some properties to each function for ease of use for users
-for i in range(len(function_list)):
-    function_list[i].name = metric_names[i]  # type: ignore[invalid-assignment]
-    function_list[i].abbr = metric_abbr[i]  # type: ignore[invalid-assignment]
+for func, name, abbr in zip(function_list, metric_names, metric_abbr, strict=True):
+    # setattr avoids ty's invalid-assignment error for attributes not declared on functions
+    setattr(func, "name", name)  # noqa: B010
+    setattr(func, "abbr", abbr)  # noqa: B010

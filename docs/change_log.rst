@@ -4,6 +4,13 @@ Release Notes
 This is the list of changes to HydroErr between each release. For full details, see the commit logs at
 https://github.com/BYU-Hydroinformatics/HydroErr.
 
+Version 2.1.0
+^^^^^^^^^^^^^
+
+- Drop support for Python 3.10. Minimum Python version is now 3.11.
+- Add support for Python 3.15.
+- Update the locked numpy and scipy versions.
+
 Version 2.0.0
 ^^^^^^^^^^^^^^
 

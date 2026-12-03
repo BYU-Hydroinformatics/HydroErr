@@ -10,7 +10,7 @@ Getting Started
 Before you begin, ensure you have the following installed:
 
 - `Git <https://git-scm.com/>`_
-- `Python 3.10+ <https://www.python.org/>`_
+- `Python 3.11+ <https://www.python.org/>`_
 - `uv <https://docs.astral.sh/uv/>`_
 
 Setting Up Your Development Environment
