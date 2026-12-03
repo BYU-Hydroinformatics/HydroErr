@@ -17,13 +17,20 @@ jobs:
       id-token: write # For PyPI's trusted publishing
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.tag }}
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v7
 
+      - name: Set up Python 3.15
+        uses: actions/setup-python@v7
+        with:
+          python-version: 3.15
+
       - name: Build package
-        run: uv build
+        run: uv build --no-managed-python
 
       - name: Publish to PyPI
-        run: uv publish
+        run: uv publish --no-managed-python

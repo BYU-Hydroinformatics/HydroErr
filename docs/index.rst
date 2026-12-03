@@ -12,6 +12,7 @@ Welcome to HydroErr's documentation!
    list_of_metrics
    contribute
    change_log
+   releasing
 
 Indices and tables
 ==================

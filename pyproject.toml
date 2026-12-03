@@ -40,6 +40,7 @@ dev = [
     "ruff~=0.17.0",
     "scipy-stubs>=1.15.3.0",
     "ty~=1.1",
+    "typer~=0.27.0",
 ]
 docs = [
     "furo>=2025.9.25",
@@ -50,7 +51,7 @@ docs = [
 repository = "https://github.com/BYU-Hydroinformatics/HydroErr"
 
 [build-system]
-requires = ["uv_build>=0.9.14,<0.10.0"]
+requires = ["uv_build>=0.9.14,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
@@ -86,6 +87,10 @@ ignore = [
     "D",
     "INP",
     "PLR2004",
+    "S101",
+]
+"scripts/*" = [
+    "INP001",
 ]
 "docs/*" = [
     "A001",
@@ -99,6 +104,9 @@ convention = "numpy"
 [tool.ruff.format]
 docstring-code-format = true
 docstring-code-line-length = 100
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
 
 [tool.deptry]
 known_first_party = ["HydroErr"]
