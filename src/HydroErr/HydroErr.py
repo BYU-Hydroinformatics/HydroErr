@@ -1060,7 +1060,23 @@ def rmse(
         remove_zero=remove_zero,
     )
 
-    return np.sqrt(np.mean((simulated_array - observed_array) ** 2))
+    # Avoid integer overflow in both the subtraction and the square.
+    inputs = (simulated_array, observed_array)
+    if all(np.issubdtype(a.dtype, np.integer) for a in inputs):
+        # Beyond float64's exact integer range, subtract as Python ints first
+        # so that small differences between large values are not lost.
+        exact_limit = 2**53
+        if any(
+            a.dtype.itemsize == np.dtype(np.int64).itemsize
+            and np.any((a > exact_limit) | (a < -exact_limit))
+            for a in inputs
+        ):
+            residuals = np.subtract(*inputs, dtype=object).astype(np.float64)
+        else:
+            residuals = np.subtract(*inputs, dtype=np.float64)
+    else:
+        residuals = simulated_array - observed_array
+    return np.sqrt(np.mean(residuals**2))
 
 
 def rmsle(

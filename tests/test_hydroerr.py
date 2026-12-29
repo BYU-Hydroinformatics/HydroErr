@@ -153,6 +153,17 @@ class TestHydroErr:
         )
         check.is_true(np.isclose(expected_value, test_value_bad_data))
 
+    def test_rmse_integer_inputs(self) -> None:
+        """Promote integer arrays before subtracting and squaring."""
+        sim = np.array([301, 302, 303], dtype=np.int16)
+        obs = np.array([1, 2, 3], dtype=np.int16)
+        check.equal(he.rmse(sim, obs), 300.0)
+
+        high = np.array([30_000], dtype=np.int16)
+        low = np.array([-30_000], dtype=np.int16)
+        check.equal(he.rmse(high, low), 60_000.0)
+        check.equal(he.rmse([2**60 + 1], [2**60]), 1.0)
+
     def test_rmsle(self) -> None:
         expected_value = 0.10210992896677833
         test_value = he.rmsle(self.sim, self.obs)
